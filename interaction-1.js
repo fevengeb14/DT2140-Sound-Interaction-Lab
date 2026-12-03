@@ -52,7 +52,7 @@ churchBell.createDSP(audioContext, 1024)
 //==========================================================================================
 
 function accelerationChange(accx, accy, accz) {
-    if (accx > 0.5 || accy > 0.5 || accz > 0.5) {
+    if (accx > 0.5 && accy > 0.5 && accz > 0.5) {
      playAudio()
 }
 }
