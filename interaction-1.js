@@ -117,8 +117,8 @@ function playAudio() {
     // them printed on the console of your browser when you load the page)
     // For example if you change to a bell sound, here you could use "/churchBell/gate" instead of
     // "/thunder/rumble".
-    dspNode.setParamValue("/thunder/rumble", 1)
-    setTimeout(() => { dspNode.setParamValue("/thunder/rumble", 0) }, 100);
+    dspNode.setParamValue("/churchBell/gate", 1)
+    setTimeout(() => { dspNode.setParamValue("/churchBell/gate", 0) }, 100);
 }
 
 //==========================================================================================
