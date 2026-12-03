@@ -52,12 +52,15 @@ thunder.createDSP(audioContext, 1024)
 //==========================================================================================
 
 function accelerationChange(accx, accy, accz) {
-    if (accy > -0.5) {
-    playAudio()
-    }
+    // if (accy > -0.5) {
+    // playAudio()
+    // }
 }
 
 function rotationChange(rotx, roty, rotz) {
+       if (rotx >70 && rotx < 100) {
+        playAudio()
+    }
 }
 
 function mousePressed() {
