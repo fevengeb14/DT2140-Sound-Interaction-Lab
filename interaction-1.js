@@ -51,20 +51,9 @@ churchBell.createDSP(audioContext, 1024)
 //
 //==========================================================================================
 
-let lastTrigger = 0;          // time of the last strike
-const THRESHOLD = 15;         // how hard you have to shake (tune this!)
-
 function accelerationChange(accx, accy, accz) {
-    // total strength of the movement, all axes combined
-    const magnitude = Math.sqrt(accx*accx + accy*accy + accz*accz);// pythagorean theorem
-
-    const now = Date.now();
-    if ((magnitude > THRESHOLD) && (now - lastTrigger > 500)) { //500 ms before able to trigger again
-        lastTrigger = now;
-        playAudio();
-    }
+     playAudio()
 }
-
 
 function rotationChange(rotx, roty, rotz) {
 }
