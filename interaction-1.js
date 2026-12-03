@@ -12,7 +12,7 @@ let dspNodeParams = null;
 let jsonParams = null;
 
 // Change here to ("tuono") depending on your wasm file name
-const dspName = "tuono";
+const dspName = "bubble";
 const instance = new FaustWasm2ScriptProcessor(dspName);
 
 // output to window or npm package module
@@ -25,7 +25,7 @@ if (typeof module === "undefined") {
 }
 
 // The name should be the same as the WASM file, so change tuono with brass if you use brass.wasm
-tuono.createDSP(audioContext, 1024)
+bubble.createDSP(audioContext, 1024)
     .then(node => {
         dspNode = node;
         dspNode.connect(audioContext.destination);
@@ -51,9 +51,20 @@ tuono.createDSP(audioContext, 1024)
 //
 //==========================================================================================
 
+let lastTrigger = 0;          // time of the last strike
+const THRESHOLD = 15;         // how hard you have to shake (tune this!)
+
 function accelerationChange(accx, accy, accz) {
-    // playAudio()
+    // total strength of the movement, all axes combined
+    const magnitude = Math.sqrt(accx*accx + accy*accy + accz*accz);// pythagorean theorem
+
+    const now = Date.now();
+    if ((magnitude > THRESHOLD) && (now - lastTrigger > 500)) { //500 ms before able to trigger again
+        lastTrigger = now;
+        playAudio();
+    }
 }
+
 
 function rotationChange(rotx, roty, rotz) {
 }
