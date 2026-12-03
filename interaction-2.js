@@ -53,7 +53,7 @@ thunder.createDSP(audioContext, 1024)
 
 function accelerationChange(accx, accy, accz) {
     // if (accy > -0.5) {
-    // playAudio()
+    playAudio()
     // }
 }
 

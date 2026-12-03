@@ -108,7 +108,7 @@ function playAudio(pressure) {
         return;
     }
     console.log(pressure)
-    dspNode.setParamValue("/bubble/gate", pressure)
+    dspNode.setParamValue("/bubble/drop", pressure)
 }
 
 //==========================================================================================
