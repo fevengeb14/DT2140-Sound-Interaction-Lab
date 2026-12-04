@@ -52,19 +52,25 @@ bubble.createDSP(audioContext, 1024)
 //==========================================================================================
 
 function accelerationChange(accx, accy, accz) {
-    if(accx < 0 || accy < 0 || accz < 0) {
-        playAudio()
-    }
+    
 }
 
+let pointedUp = false;
 function rotationChange(rotx, roty, rotz) {
-    if ((rotx >80 && rotx < 100) && (roty > 0 && roty < 50) && (rotz >30 && rotz < 270)) { // grader i radius
-        playAudio()
+    const isPointedUp =
+        Number.isFinite(rotx) &&
+        Number.isFinite(roty) &&
+        Math.abs(Math.abs(rotx) - 90) <= 15 &&
+        Math.abs(roty) <= 15;
+
+    if (isPointedUp && !pointedUp) {
+        playAudio();
     }
+    pointedUp = isPointedUp;
 }
 
 function mousePressed() {
-    playAudio(mouseX/windowWidth)
+    playAudio();
     // Use this for debugging from the desktop!
 }
 
@@ -100,15 +106,16 @@ function getMinMaxParam(address) {
 //
 //==========================================================================================
 
-function playAudio(pressure) {
+function playAudio() {
     if (!dspNode) {
         return;
     }
     if (audioContext.state === 'suspended') {
         return;
     }
-    console.log(pressure)
-    dspNode.setParamValue("/bubble/drop", pressure)
+    dspNode.setParamValue("/bubble/drop", 0);
+    dspNode.setParamValue("/bubble/drop", 1);
+    setTimeout(() => dspNode.setParamValue("/bubble/drop", 0), 50);
 }
 
 //==========================================================================================
