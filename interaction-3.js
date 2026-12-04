@@ -58,7 +58,7 @@ function accelerationChange(accx, accy, accz) {
 }
 
 function rotationChange(rotx, roty, rotz) {
-    if (rotx >80 && rotx < 100) { // grader i radius
+    if ((rotx >80 && rotx < 100) && (roty > 0 && roty < 50) && (rotz >30 && rotz < 270)) { // grader i radius
         playAudio()
     }
 }
