@@ -55,18 +55,18 @@ function accelerationChange(accx, accy, accz) {
     
 }
 
-let pointedUp = false;
+// let pointedUp = false;
 function rotationChange(rotx, roty, rotz) {
-    const isPointedUp =
-        Number.isFinite(rotx) &&
-        Number.isFinite(roty) &&
-        Math.abs(Math.abs(rotx) - 90) <= 15 &&
-        Math.abs(roty) <= 15;
+    // const isPointedUp =
+    //     Number.isFinite(rotx) &&
+    //     Number.isFinite(roty) &&
+    //     Math.abs(Math.abs(rotx) - 90) <= 15 &&
+    //     Math.abs(roty) <= 15;
 
-    if (isPointedUp && !pointedUp) {
+    if (rotx==90) {
         playAudio();
     }
-    pointedUp = isPointedUp;
+    // pointedUp = isPointedUp;
 }
 
 function mousePressed() {
