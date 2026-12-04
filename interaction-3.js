@@ -115,11 +115,9 @@ function playAudio() {
     if (audioContext.state === 'suspended') {
         return;
     }
-    dspNode.setParamValue("/bubble/drop", 0);
-    dspNode.setParamValue("/bubble/drop", 1);
-    setTimeout(() => dspNode.setParamValue("/bubble/drop", 0), 50);
+    dspNode.setParamValue("/bubble/drop", 1)
+    setTimeout(() => { dspNode.setParamValue("/bubble/drop", 0) }, 100);
 }
-
 //==========================================================================================
 // END
 //==========================================================================================
