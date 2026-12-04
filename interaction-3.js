@@ -52,9 +52,9 @@ bubble.createDSP(audioContext, 1024)
 //==========================================================================================
 
 function accelerationChange(accx, accy, accz) {
-    // if(abs(accx + accy + accz) == 0) {
-   // playAudio()
-    // }
+    if(aacx < 0 || accy < 0 || accz < 0) {
+        playAudio()
+    }
 }
 
 function rotationChange(rotx, roty, rotz) {
