@@ -52,7 +52,9 @@ bubble.createDSP(audioContext, 1024)
 //==========================================================================================
 
 function accelerationChange(accx, accy, accz) {
-    
+    if( accx < 1 || accy <1 || accz < 1) {
+        playAudio()
+    }
 }
 
 // let pointedUp = false;
