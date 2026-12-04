@@ -69,7 +69,14 @@ function rotationChange(rotx, roty, rotz) {
     // if (abs(rotx) >= 35) {
     //    true 
     // }
+
+    // if(rotx >80 && rotx < 100) {
+    // playAudio();
+    // }
+    
+    if(roty >80 && roty < 100) {
     playAudio();
+    }
     // pointedUp = isPointedUp;
 }
 
