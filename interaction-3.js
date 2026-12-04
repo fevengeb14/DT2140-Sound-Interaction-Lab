@@ -52,10 +52,10 @@ bubble.createDSP(audioContext, 1024)
 //==========================================================================================
 
 function accelerationChange(accx, accy, accz) {
-   if ( abs(accy)> 5 && rotationChange(rotx, roty, rotz) == true) {
-    playAudio();
+//    if ( abs(accy)> 5 && rotationChange(rotx, roty, rotz) == true) {
+//     playAudio();
 
-   }
+//    }
 }
 
 // let pointedUp = false;
@@ -66,9 +66,10 @@ function rotationChange(rotx, roty, rotz) {
     //     Math.abs(Math.abs(rotx) - 90) <= 15 &&
     //     Math.abs(roty) <= 15;
 
-    if (abs(rotx) >= 35) {
-       true 
-    }
+    // if (abs(rotx) >= 35) {
+    //    true 
+    // }
+    playAudio();
     // pointedUp = isPointedUp;
 }
 
